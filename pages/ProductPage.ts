@@ -1,18 +1,18 @@
-import { Page } from '@playwright/test'; [cite: 73]
+import { Page } from '@playwright/test'; 
 
 export class ProductsPage {
     // Propiedades
-    readonly page: Page; [cite: 75]
-    readonly title; [cite: 76]
+    readonly page: Page; 
+    readonly title;
 
     // Constructor
-    constructor(page: Page) { [cite: 77]
-        this.page = page; [cite: 79]
-        this.title = page.locator('.product_label'); [cite: 80, 78]
+    constructor(page: Page) { 
+        this.page = page; 
+        this.title = page.locator('.product_label');
     }
 
     // Acción: Verificar que estamos en la página de productos
-    async verifyIsOnProductsPage() { [cite: 85]
-        await this.title.waitFor(); [cite: 87]
+    async verifyIsOnProductsPage() {
+        await this.title.waitFor(); 
     }
 }
