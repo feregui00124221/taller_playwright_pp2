@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test'; 
+import { expect, Page } from '@playwright/test'; 
 
 export class ProductsPage {
     // Propiedades
@@ -8,11 +8,12 @@ export class ProductsPage {
     // Constructor
     constructor(page: Page) { 
         this.page = page; 
-        this.title = page.locator('.product_label');
+        this.title = page.locator('.title');
     }
 
     // Acción: Verificar que estamos en la página de productos
     async verifyIsOnProductsPage() {
-        await this.title.waitFor(); 
+        await this.page.waitForURL('**/inventory.html');
+        await expect(this.title).toBeVisible({timeout: 5000}); 
     }
 }
